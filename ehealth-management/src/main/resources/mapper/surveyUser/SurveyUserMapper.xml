@@ -1,0 +1,167 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.ehealth.base.olderinfo.surveyUser.mapper.SurveyUserMapper">
+
+    <resultMap type="SurveyUser" id="SurveyUserResult">
+        <result property="id" column="id"/>
+        <result property="realName" column="real_name"/>
+        <result property="birthDate" column="birth_date"/>
+        <result property="gender" column="gender"/>
+        <result property="idCard" column="id_card"/>
+        <result property="phone" column="phone"/>
+        <result property="province" column="province"/>
+        <result property="city" column="city"/>
+        <result property="district" column="district"/>
+        <result property="addressDetail" column="address_detail"/>
+        <result property="nativePlace" column="native_place"/>
+        <result property="livingStartDate" column="living_start_date"/>
+        <result property="ethnicity" column="ethnicity"/>
+        <result property="educationLevel" column="education_level"/>
+        <result property="maritalStatus" column="marital_status"/>
+        <result property="preRetirementJob" column="pre_retirement_job"/>
+        <result property="religion" column="religion"/>
+        <result property="hukouType" column="hukou_type"/>
+        <result property="socialSecurity" column="social_security"/>
+        <result property="annualIncome" column="annual_income"/>
+        <result property="emergencyContact" column="emergency_contact"/>
+        <result property="emergencyPhone" column="emergency_phone"/>
+        <result property="createdAt" column="created_at"/>
+    </resultMap>
+
+    <sql id="selectSurveyUserVo">
+        select id,
+               real_name,
+               birth_date,
+               gender,
+               id_card,
+               phone,
+               province,
+               city,
+               district,
+               address_detail,
+               native_place,
+               living_start_date,
+               ethnicity,
+               education_level,
+               marital_status,
+               pre_retirement_job,
+               religion,
+               hukou_type,
+               social_security,
+               annual_income,
+               emergency_contact,
+               emergency_phone,
+               created_at
+        from t_survey_user
+    </sql>
+
+    <select id="selectSurveyUserList" parameterType="SurveyUser" resultMap="SurveyUserResult">
+        <include refid="selectSurveyUserVo"/>
+        <where>
+            <if test="realName != null  and realName != ''">and real_name like concat('%', #{realName}, '%')</if>
+            <if test="idCard != null  and idCard != ''">and id_card = #{idCard}</if>
+            <if test="phone != null  and phone != ''">and phone = #{phone}</if>
+        </where>
+    </select>
+
+    <select id="selectSurveyUserById" parameterType="Long" resultMap="SurveyUserResult">
+        <include refid="selectSurveyUserVo"/>
+        where id = #{id}
+    </select>
+
+    <insert id="insertSurveyUser" parameterType="SurveyUser" useGeneratedKeys="true" keyProperty="id">
+        insert into t_survey_user
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="realName != null and realName != ''">real_name,</if>
+            <if test="birthDate != null">birth_date,</if>
+            <if test="gender != null and gender != ''">gender,</if>
+            <if test="idCard != null and idCard != ''">id_card,</if>
+            <if test="phone != null and phone != ''">phone,</if>
+            <if test="province != null and province != ''">province,</if>
+            <if test="city != null and city != ''">city,</if>
+            <if test="district != null and district != ''">district,</if>
+            <if test="addressDetail != null">address_detail,</if>
+            <if test="nativePlace != null">native_place,</if>
+            <if test="livingStartDate != null">living_start_date,</if>
+            <if test="ethnicity != null">ethnicity,</if>
+            <if test="educationLevel != null">education_level,</if>
+            <if test="maritalStatus != null">marital_status,</if>
+            <if test="preRetirementJob != null">pre_retirement_job,</if>
+            <if test="religion != null">religion,</if>
+            <if test="hukouType != null">hukou_type,</if>
+            <if test="socialSecurity != null">social_security,</if>
+            <if test="annualIncome != null">annual_income,</if>
+            <if test="emergencyContact != null">emergency_contact,</if>
+            <if test="emergencyPhone != null">emergency_phone,</if>
+            <if test="createdAt != null">created_at,</if>
+        </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="realName != null and realName != ''">#{realName},</if>
+            <if test="birthDate != null">#{birthDate},</if>
+            <if test="gender != null and gender != ''">#{gender},</if>
+            <if test="idCard != null and idCard != ''">#{idCard},</if>
+            <if test="phone != null and phone != ''">#{phone},</if>
+            <if test="province != null and province != ''">#{province},</if>
+            <if test="city != null and city != ''">#{city},</if>
+            <if test="district != null and district != ''">#{district},</if>
+            <if test="addressDetail != null">#{addressDetail},</if>
+            <if test="nativePlace != null">#{nativePlace},</if>
+            <if test="livingStartDate != null">#{livingStartDate},</if>
+            <if test="ethnicity != null">#{ethnicity},</if>
+            <if test="educationLevel != null">#{educationLevel},</if>
+            <if test="maritalStatus != null">#{maritalStatus},</if>
+            <if test="preRetirementJob != null">#{preRetirementJob},</if>
+            <if test="religion != null">#{religion},</if>
+            <if test="hukouType != null">#{hukouType},</if>
+            <if test="socialSecurity != null">#{socialSecurity},</if>
+            <if test="annualIncome != null">#{annualIncome},</if>
+            <if test="emergencyContact != null">#{emergencyContact},</if>
+            <if test="emergencyPhone != null">#{emergencyPhone},</if>
+            <if test="createdAt != null">#{createdAt},</if>
+        </trim>
+    </insert>
+
+    <update id="updateSurveyUser" parameterType="SurveyUser">
+        update t_survey_user
+        <trim prefix="SET" suffixOverrides=",">
+            <if test="realName != null and realName != ''">real_name = #{realName},</if>
+            <if test="birthDate != null">birth_date = #{birthDate},</if>
+            <if test="gender != null and gender != ''">gender = #{gender},</if>
+            <if test="idCard != null and idCard != ''">id_card = #{idCard},</if>
+            <if test="phone != null and phone != ''">phone = #{phone},</if>
+            <if test="province != null and province != ''">province = #{province},</if>
+            <if test="city != null and city != ''">city = #{city},</if>
+            <if test="district != null and district != ''">district = #{district},</if>
+            <if test="addressDetail != null">address_detail = #{addressDetail},</if>
+            <if test="nativePlace != null">native_place = #{nativePlace},</if>
+            <if test="livingStartDate != null">living_start_date = #{livingStartDate},</if>
+            <if test="ethnicity != null">ethnicity = #{ethnicity},</if>
+            <if test="educationLevel != null">education_level = #{educationLevel},</if>
+            <if test="maritalStatus != null">marital_status = #{maritalStatus},</if>
+            <if test="preRetirementJob != null">pre_retirement_job = #{preRetirementJob},</if>
+            <if test="religion != null">religion = #{religion},</if>
+            <if test="hukouType != null">hukou_type = #{hukouType},</if>
+            <if test="socialSecurity != null">social_security = #{socialSecurity},</if>
+            <if test="annualIncome != null">annual_income = #{annualIncome},</if>
+            <if test="emergencyContact != null">emergency_contact = #{emergencyContact},</if>
+            <if test="emergencyPhone != null">emergency_phone = #{emergencyPhone},</if>
+            <if test="createdAt != null">created_at = #{createdAt},</if>
+        </trim>
+        where id = #{id}
+    </update>
+
+    <delete id="deleteSurveyUserById" parameterType="Long">
+        delete
+        from t_survey_user
+        where id = #{id}
+    </delete>
+
+    <delete id="deleteSurveyUserByIds" parameterType="String">
+        delete from t_survey_user where id in
+        <foreach item="id" collection="array" open="(" separator="," close=")">
+            #{id}
+        </foreach>
+    </delete>
+</mapper>

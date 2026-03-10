@@ -1,0 +1,68 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.ehealth.scaleManagement.score.mapper.OptionScoreMapper">
+
+    <resultMap type="OptionScore" id="OptionScoreResult">
+        <result property="id" column="id"/>
+        <result property="questionId" column="question_id"/>
+        <result property="optKey" column="opt_key"/>
+        <result property="score" column="score"/>
+    </resultMap>
+
+    <sql id="selectOptionScoreVo">
+        select id, question_id, opt_key, score
+        from t_option_score
+    </sql>
+
+    <select id="selectOptionScoreList" parameterType="OptionScore" resultMap="OptionScoreResult">
+        <include refid="selectOptionScoreVo"/>
+        <where>
+            <if test="questionId != null ">and question_id = #{questionId}</if>
+            <if test="optKey != null  and optKey != ''">and opt_key = #{optKey}</if>
+        </where>
+    </select>
+
+    <select id="selectOptionScoreById" parameterType="Long" resultMap="OptionScoreResult">
+        <include refid="selectOptionScoreVo"/>
+        where id = #{id}
+    </select>
+
+    <insert id="insertOptionScore" parameterType="OptionScore" useGeneratedKeys="true" keyProperty="id">
+        insert into t_option_score
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="questionId != null">question_id,</if>
+            <if test="optKey != null and optKey != ''">opt_key,</if>
+            <if test="score != null">score,</if>
+        </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="questionId != null">#{questionId},</if>
+            <if test="optKey != null and optKey != ''">#{optKey},</if>
+            <if test="score != null">#{score},</if>
+        </trim>
+    </insert>
+
+    <update id="updateOptionScore" parameterType="OptionScore">
+        update t_option_score
+        <trim prefix="SET" suffixOverrides=",">
+            <if test="questionId != null">question_id = #{questionId},</if>
+            <if test="optKey != null and optKey != ''">opt_key = #{optKey},</if>
+            <if test="score != null">score = #{score},</if>
+        </trim>
+        where id = #{id}
+    </update>
+
+    <delete id="deleteOptionScoreById" parameterType="Long">
+        delete
+        from t_option_score
+        where id = #{id}
+    </delete>
+
+    <delete id="deleteOptionScoreByIds" parameterType="String">
+        delete from t_option_score where id in
+        <foreach item="id" collection="array" open="(" separator="," close=")">
+            #{id}
+        </foreach>
+    </delete>
+</mapper>

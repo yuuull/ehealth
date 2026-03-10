@@ -1,0 +1,82 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.ehealth.base.olderinfo.familyRelation.mapper.FamilyRelationMapper">
+
+    <resultMap type="FamilyRelation" id="FamilyRelationResult">
+        <result property="id" column="id"/>
+        <result property="surveyUserId" column="survey_user_id"/>
+        <result property="familyUserId" column="family_user_id"/>
+        <result property="relationship" column="relationship"/>
+        <result property="isCohabiting" column="is_cohabiting"/>
+        <result property="remark" column="remark"/>
+        <result property="createdAt" column="created_at"/>
+    </resultMap>
+
+    <sql id="selectFamilyRelationVo">
+        select id, survey_user_id, family_user_id, relationship, is_cohabiting, remark, created_at
+        from t_family_relation
+    </sql>
+
+    <select id="selectFamilyRelationList" parameterType="FamilyRelation" resultMap="FamilyRelationResult">
+        <include refid="selectFamilyRelationVo"/>
+        <where>
+            <if test="surveyUserId != null ">and survey_user_id = #{surveyUserId}</if>
+            <if test="familyUserId != null ">and family_user_id = #{familyUserId}</if>
+            <if test="relationship != null  and relationship != ''">and relationship = #{relationship}</if>
+            <if test="isCohabiting != null  and isCohabiting != ''">and is_cohabiting = #{isCohabiting}</if>
+        </where>
+    </select>
+
+    <select id="selectFamilyRelationById" parameterType="Long" resultMap="FamilyRelationResult">
+        <include refid="selectFamilyRelationVo"/>
+        where id = #{id}
+    </select>
+
+    <insert id="insertFamilyRelation" parameterType="FamilyRelation" useGeneratedKeys="true" keyProperty="id">
+        insert into t_family_relation
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="surveyUserId != null">survey_user_id,</if>
+            <if test="familyUserId != null">family_user_id,</if>
+            <if test="relationship != null and relationship != ''">relationship,</if>
+            <if test="isCohabiting != null">is_cohabiting,</if>
+            <if test="remark != null">remark,</if>
+            <if test="createdAt != null">created_at,</if>
+        </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="surveyUserId != null">#{surveyUserId},</if>
+            <if test="familyUserId != null">#{familyUserId},</if>
+            <if test="relationship != null and relationship != ''">#{relationship},</if>
+            <if test="isCohabiting != null">#{isCohabiting},</if>
+            <if test="remark != null">#{remark},</if>
+            <if test="createdAt != null">#{createdAt},</if>
+        </trim>
+    </insert>
+
+    <update id="updateFamilyRelation" parameterType="FamilyRelation">
+        update t_family_relation
+        <trim prefix="SET" suffixOverrides=",">
+            <if test="surveyUserId != null">survey_user_id = #{surveyUserId},</if>
+            <if test="familyUserId != null">family_user_id = #{familyUserId},</if>
+            <if test="relationship != null and relationship != ''">relationship = #{relationship},</if>
+            <if test="isCohabiting != null">is_cohabiting = #{isCohabiting},</if>
+            <if test="remark != null">remark = #{remark},</if>
+            <if test="createdAt != null">created_at = #{createdAt},</if>
+        </trim>
+        where id = #{id}
+    </update>
+
+    <delete id="deleteFamilyRelationById" parameterType="Long">
+        delete
+        from t_family_relation
+        where id = #{id}
+    </delete>
+
+    <delete id="deleteFamilyRelationByIds" parameterType="String">
+        delete from t_family_relation where id in
+        <foreach item="id" collection="array" open="(" separator="," close=")">
+            #{id}
+        </foreach>
+    </delete>
+</mapper>

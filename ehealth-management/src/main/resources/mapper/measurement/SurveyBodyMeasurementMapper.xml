@@ -1,0 +1,92 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.ehealth.base.olderinfo.measurement.mapper.SurveyBodyMeasurementMapper">
+
+    <resultMap type="SurveyBodyMeasurement" id="SurveyBodyMeasurementResult">
+        <result property="id" column="id"/>
+        <result property="userId" column="user_id"/>
+        <result property="heightM" column="height_m"/>
+        <result property="weightKg" column="weight_kg"/>
+        <result property="bmi" column="bmi"/>
+        <result property="obesityScreening" column="obesity_screening"/>
+        <result property="createdAt" column="created_at"/>
+        <result property="updatedAt" column="updated_at"/>
+    </resultMap>
+
+    <sql id="selectSurveyBodyMeasurementVo">
+        select id,
+               user_id,
+               height_m,
+               weight_kg,
+               bmi,
+               obesity_screening,
+               created_at,
+               updated_at
+        from t_survey_body_measurement
+    </sql>
+
+    <select id="selectSurveyBodyMeasurementList" parameterType="SurveyBodyMeasurement"
+            resultMap="SurveyBodyMeasurementResult">
+        <include refid="selectSurveyBodyMeasurementVo"/>
+        <where>
+            <if test="userId != null ">and user_id = #{userId}</if>
+        </where>
+    </select>
+
+    <select id="selectSurveyBodyMeasurementById" parameterType="Long" resultMap="SurveyBodyMeasurementResult">
+        <include refid="selectSurveyBodyMeasurementVo"/>
+        where id = #{id}
+    </select>
+
+    <insert id="insertSurveyBodyMeasurement" parameterType="SurveyBodyMeasurement" useGeneratedKeys="true"
+            keyProperty="id">
+        insert into t_survey_body_measurement
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="userId != null">user_id,</if>
+            <if test="heightM != null">height_m,</if>
+            <if test="weightKg != null">weight_kg,</if>
+            <if test="bmi != null">bmi,</if>
+            <if test="obesityScreening != null">obesity_screening,</if>
+            <if test="createdAt != null">created_at,</if>
+            <if test="updatedAt != null">updated_at,</if>
+        </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="userId != null">#{userId},</if>
+            <if test="heightM != null">#{heightM},</if>
+            <if test="weightKg != null">#{weightKg},</if>
+            <if test="bmi != null">#{bmi},</if>
+            <if test="obesityScreening != null">#{obesityScreening},</if>
+            <if test="createdAt != null">#{createdAt},</if>
+            <if test="updatedAt != null">#{updatedAt},</if>
+        </trim>
+    </insert>
+
+    <update id="updateSurveyBodyMeasurement" parameterType="SurveyBodyMeasurement">
+        update t_survey_body_measurement
+        <trim prefix="SET" suffixOverrides=",">
+            <if test="userId != null">user_id = #{userId},</if>
+            <if test="heightM != null">height_m = #{heightM},</if>
+            <if test="weightKg != null">weight_kg = #{weightKg},</if>
+            <if test="bmi != null">bmi = #{bmi},</if>
+            <if test="obesityScreening != null">obesity_screening = #{obesityScreening},</if>
+            <if test="createdAt != null">created_at = #{createdAt},</if>
+            <if test="updatedAt != null">updated_at = #{updatedAt},</if>
+        </trim>
+        where id = #{id}
+    </update>
+
+    <delete id="deleteSurveyBodyMeasurementById" parameterType="Long">
+        delete
+        from t_survey_body_measurement
+        where id = #{id}
+    </delete>
+
+    <delete id="deleteSurveyBodyMeasurementByIds" parameterType="String">
+        delete from t_survey_body_measurement where id in
+        <foreach item="id" collection="array" open="(" separator="," close=")">
+            #{id}
+        </foreach>
+    </delete>
+</mapper>

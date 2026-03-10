@@ -1,0 +1,92 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.ehealth.intervention.record.work.mapper.VolunteerWorkMapper">
+
+    <resultMap type="VolunteerWork" id="VolunteerWorkResult">
+        <result property="id" column="id"/>
+        <result property="volunteerId" column="volunteer_id"/>
+        <result property="sessionId" column="session_id"/>
+        <result property="servedCount" column="served_count"/>
+        <result property="workContent" column="work_content"/>
+        <result property="difficultyLevel" column="difficulty_level"/>
+        <result property="workMinutes" column="work_minutes"/>
+        <result property="createdAt" column="created_at"/>
+    </resultMap>
+
+    <sql id="selectVolunteerWorkVo">
+        select id,
+               volunteer_id,
+               session_id,
+               served_count,
+               work_content,
+               difficulty_level,
+               work_minutes,
+               created_at
+        from t_volunteer_work
+    </sql>
+
+    <select id="selectVolunteerWorkList" parameterType="VolunteerWork" resultMap="VolunteerWorkResult">
+        <include refid="selectVolunteerWorkVo"/>
+        <where>
+            <if test="volunteerId != null ">and volunteer_id = #{volunteerId}</if>
+            <if test="sessionId != null  and sessionId != ''">and session_id = #{sessionId}</if>
+            <if test="workContent != null  and workContent != ''">and work_content = #{workContent}</if>
+        </where>
+    </select>
+
+    <select id="selectVolunteerWorkById" parameterType="Long" resultMap="VolunteerWorkResult">
+        <include refid="selectVolunteerWorkVo"/>
+        where id = #{id}
+    </select>
+
+    <insert id="insertVolunteerWork" parameterType="VolunteerWork" useGeneratedKeys="true" keyProperty="id">
+        insert into t_volunteer_work
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="volunteerId != null">volunteer_id,</if>
+            <if test="sessionId != null and sessionId != ''">session_id,</if>
+            <if test="servedCount != null">served_count,</if>
+            <if test="workContent != null">work_content,</if>
+            <if test="difficultyLevel != null">difficulty_level,</if>
+            <if test="workMinutes != null">work_minutes,</if>
+            <if test="createdAt != null">created_at,</if>
+        </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="volunteerId != null">#{volunteerId},</if>
+            <if test="sessionId != null and sessionId != ''">#{sessionId},</if>
+            <if test="servedCount != null">#{servedCount},</if>
+            <if test="workContent != null">#{workContent},</if>
+            <if test="difficultyLevel != null">#{difficultyLevel},</if>
+            <if test="workMinutes != null">#{workMinutes},</if>
+            <if test="createdAt != null">#{createdAt},</if>
+        </trim>
+    </insert>
+
+    <update id="updateVolunteerWork" parameterType="VolunteerWork">
+        update t_volunteer_work
+        <trim prefix="SET" suffixOverrides=",">
+            <if test="volunteerId != null">volunteer_id = #{volunteerId},</if>
+            <if test="sessionId != null and sessionId != ''">session_id = #{sessionId},</if>
+            <if test="servedCount != null">served_count = #{servedCount},</if>
+            <if test="workContent != null">work_content = #{workContent},</if>
+            <if test="difficultyLevel != null">difficulty_level = #{difficultyLevel},</if>
+            <if test="workMinutes != null">work_minutes = #{workMinutes},</if>
+            <if test="createdAt != null">created_at = #{createdAt},</if>
+        </trim>
+        where id = #{id}
+    </update>
+
+    <delete id="deleteVolunteerWorkById" parameterType="Long">
+        delete
+        from t_volunteer_work
+        where id = #{id}
+    </delete>
+
+    <delete id="deleteVolunteerWorkByIds" parameterType="String">
+        delete from t_volunteer_work where id in
+        <foreach item="id" collection="array" open="(" separator="," close=")">
+            #{id}
+        </foreach>
+    </delete>
+</mapper>

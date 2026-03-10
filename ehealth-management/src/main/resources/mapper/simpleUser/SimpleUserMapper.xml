@@ -1,0 +1,82 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.ehealth.base.simpleUser.mapper.SimpleUserMapper">
+
+    <resultMap type="SimpleUser" id="SimpleUserResult">
+        <result property="id" column="id"/>
+        <result property="username" column="username"/>
+        <result property="passwordHash" column="password_hash"/>
+        <result property="realName" column="real_name"/>
+        <result property="phone" column="phone"/>
+        <result property="role" column="role"/>
+        <result property="createdAt" column="created_at"/>
+    </resultMap>
+
+    <sql id="selectSimpleUserVo">
+        select id, username, password_hash, real_name, phone, role, created_at
+        from t_simple_user
+    </sql>
+
+    <select id="selectSimpleUserList" parameterType="SimpleUser" resultMap="SimpleUserResult">
+        <include refid="selectSimpleUserVo"/>
+        <where>
+            <if test="username != null  and username != ''">and username like concat('%', #{username}, '%')</if>
+            <if test="realName != null  and realName != ''">and real_name like concat('%', #{realName}, '%')</if>
+            <if test="phone != null  and phone != ''">and phone = #{phone}</if>
+            <if test="role != null  and role != ''">and role = #{role}</if>
+        </where>
+    </select>
+
+    <select id="selectSimpleUserById" parameterType="Long" resultMap="SimpleUserResult">
+        <include refid="selectSimpleUserVo"/>
+        where id = #{id}
+    </select>
+
+    <insert id="insertSimpleUser" parameterType="SimpleUser" useGeneratedKeys="true" keyProperty="id">
+        insert into t_simple_user
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="username != null and username != ''">username,</if>
+            <if test="passwordHash != null and passwordHash != ''">password_hash,</if>
+            <if test="realName != null">real_name,</if>
+            <if test="phone != null">phone,</if>
+            <if test="role != null and role != ''">role,</if>
+            <if test="createdAt != null">created_at,</if>
+        </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="username != null and username != ''">#{username},</if>
+            <if test="passwordHash != null and passwordHash != ''">#{passwordHash},</if>
+            <if test="realName != null">#{realName},</if>
+            <if test="phone != null">#{phone},</if>
+            <if test="role != null and role != ''">#{role},</if>
+            <if test="createdAt != null">#{createdAt},</if>
+        </trim>
+    </insert>
+
+    <update id="updateSimpleUser" parameterType="SimpleUser">
+        update t_simple_user
+        <trim prefix="SET" suffixOverrides=",">
+            <if test="username != null and username != ''">username = #{username},</if>
+            <if test="passwordHash != null and passwordHash != ''">password_hash = #{passwordHash},</if>
+            <if test="realName != null">real_name = #{realName},</if>
+            <if test="phone != null">phone = #{phone},</if>
+            <if test="role != null and role != ''">role = #{role},</if>
+            <if test="createdAt != null">created_at = #{createdAt},</if>
+        </trim>
+        where id = #{id}
+    </update>
+
+    <delete id="deleteSimpleUserById" parameterType="Long">
+        delete
+        from t_simple_user
+        where id = #{id}
+    </delete>
+
+    <delete id="deleteSimpleUserByIds" parameterType="String">
+        delete from t_simple_user where id in
+        <foreach item="id" collection="array" open="(" separator="," close=")">
+            #{id}
+        </foreach>
+    </delete>
+</mapper>

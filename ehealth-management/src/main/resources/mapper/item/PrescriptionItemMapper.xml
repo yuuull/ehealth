@@ -1,0 +1,80 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.ehealth.intervention.prescription.item.mapper.PrescriptionItemMapper">
+
+    <resultMap type="PrescriptionItem" id="PrescriptionItemResult">
+        <result property="id" column="id"/>
+        <result property="categoryId" column="category_id"/>
+        <result property="exerciseType" column="exercise_type"/>
+        <result property="contentKey" column="content_key"/>
+        <result property="loadArrangement" column="load_arrangement"/>
+        <result property="createTime" column="create_time"/>
+    </resultMap>
+
+    <sql id="selectPrescriptionItemVo">
+        select id, category_id, exercise_type, content_key, load_arrangement, create_time
+        from t_prescription_item
+    </sql>
+
+    <select id="selectPrescriptionItemList" parameterType="PrescriptionItem" resultMap="PrescriptionItemResult">
+        <include refid="selectPrescriptionItemVo"/>
+        <where>
+            <if test="categoryId != null ">and category_id = #{categoryId}</if>
+            <if test="exerciseType != null  and exerciseType != ''">and exercise_type = #{exerciseType}</if>
+            <if test="contentKey != null  and contentKey != ''">and content_key = #{contentKey}</if>
+            <if test="loadArrangement != null  and loadArrangement != ''">and load_arrangement like concat('%',
+                #{loadArrangement}, '%')
+            </if>
+        </where>
+    </select>
+
+    <select id="selectPrescriptionItemById" parameterType="Long" resultMap="PrescriptionItemResult">
+        <include refid="selectPrescriptionItemVo"/>
+        where id = #{id}
+    </select>
+
+    <insert id="insertPrescriptionItem" parameterType="PrescriptionItem" useGeneratedKeys="true" keyProperty="id">
+        insert into t_prescription_item
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="categoryId != null">category_id,</if>
+            <if test="exerciseType != null and exerciseType != ''">exercise_type,</if>
+            <if test="contentKey != null and contentKey != ''">content_key,</if>
+            <if test="loadArrangement != null and loadArrangement != ''">load_arrangement,</if>
+            <if test="createTime != null">create_time,</if>
+        </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="categoryId != null">#{categoryId},</if>
+            <if test="exerciseType != null and exerciseType != ''">#{exerciseType},</if>
+            <if test="contentKey != null and contentKey != ''">#{contentKey},</if>
+            <if test="loadArrangement != null and loadArrangement != ''">#{loadArrangement},</if>
+            <if test="createTime != null">#{createTime},</if>
+        </trim>
+    </insert>
+
+    <update id="updatePrescriptionItem" parameterType="PrescriptionItem">
+        update t_prescription_item
+        <trim prefix="SET" suffixOverrides=",">
+            <if test="categoryId != null">category_id = #{categoryId},</if>
+            <if test="exerciseType != null and exerciseType != ''">exercise_type = #{exerciseType},</if>
+            <if test="contentKey != null and contentKey != ''">content_key = #{contentKey},</if>
+            <if test="loadArrangement != null and loadArrangement != ''">load_arrangement = #{loadArrangement},</if>
+            <if test="createTime != null">create_time = #{createTime},</if>
+        </trim>
+        where id = #{id}
+    </update>
+
+    <delete id="deletePrescriptionItemById" parameterType="Long">
+        delete
+        from t_prescription_item
+        where id = #{id}
+    </delete>
+
+    <delete id="deletePrescriptionItemByIds" parameterType="String">
+        delete from t_prescription_item where id in
+        <foreach item="id" collection="array" open="(" separator="," close=")">
+            #{id}
+        </foreach>
+    </delete>
+</mapper>

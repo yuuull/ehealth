@@ -1,0 +1,72 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.ehealth.scaleManagement.scale.mapper.ScaleMapper">
+
+    <resultMap type="Scale" id="ScaleResult">
+        <result property="id" column="id"/>
+        <result property="title" column="title"/>
+        <result property="description" column="description"/>
+        <result property="weight" column="weight"/>
+        <result property="createdAt" column="created_at"/>
+    </resultMap>
+
+    <sql id="selectScaleVo">
+        select id, title, description, weight, created_at
+        from t_scale
+    </sql>
+
+    <select id="selectScaleList" parameterType="Scale" resultMap="ScaleResult">
+        <include refid="selectScaleVo"/>
+        <where>
+            <if test="id != null ">and id = #{id}</if>
+            <if test="title != null  and title != ''">and title = #{title}</if>
+        </where>
+    </select>
+
+    <select id="selectScaleById" parameterType="Long" resultMap="ScaleResult">
+        <include refid="selectScaleVo"/>
+        where id = #{id}
+    </select>
+
+    <insert id="insertScale" parameterType="Scale" useGeneratedKeys="true" keyProperty="id">
+        insert into t_scale
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="title != null and title != ''">title,</if>
+            <if test="description != null">description,</if>
+            <if test="weight != null">weight,</if>
+            <if test="createdAt != null">created_at,</if>
+        </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="title != null and title != ''">#{title},</if>
+            <if test="description != null">#{description},</if>
+            <if test="weight != null">#{weight},</if>
+            <if test="createdAt != null">#{createdAt},</if>
+        </trim>
+    </insert>
+
+    <update id="updateScale" parameterType="Scale">
+        update t_scale
+        <trim prefix="SET" suffixOverrides=",">
+            <if test="title != null and title != ''">title = #{title},</if>
+            <if test="description != null">description = #{description},</if>
+            <if test="weight != null">weight = #{weight},</if>
+            <if test="createdAt != null">created_at = #{createdAt},</if>
+        </trim>
+        where id = #{id}
+    </update>
+
+    <delete id="deleteScaleById" parameterType="Long">
+        delete
+        from t_scale
+        where id = #{id}
+    </delete>
+
+    <delete id="deleteScaleByIds" parameterType="String">
+        delete from t_scale where id in
+        <foreach item="id" collection="array" open="(" separator="," close=")">
+            #{id}
+        </foreach>
+    </delete>
+</mapper>

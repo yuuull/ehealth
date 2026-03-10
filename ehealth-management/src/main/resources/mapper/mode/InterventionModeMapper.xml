@@ -1,0 +1,75 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.ehealth.intervention.plan.mode.mapper.InterventionModeMapper">
+
+    <resultMap type="InterventionMode" id="InterventionModeResult">
+        <result property="id" column="id"/>
+        <result property="strategyId" column="strategy_id"/>
+        <result property="modeName" column="mode_name"/>
+        <result property="description" column="description"/>
+        <result property="createdAt" column="created_at"/>
+    </resultMap>
+
+    <sql id="selectInterventionModeVo">
+        select id, strategy_id, mode_name, description, created_at
+        from t_intervention_mode
+    </sql>
+
+    <select id="selectInterventionModeList" parameterType="InterventionMode" resultMap="InterventionModeResult">
+        <include refid="selectInterventionModeVo"/>
+        <where>
+            <if test="strategyId != null ">and strategy_id = #{strategyId}</if>
+            <if test="modeName != null  and modeName != ''">and mode_name like concat('%', #{modeName}, '%')</if>
+            <if test="description != null  and description != ''">and description like concat('%', #{description},
+                '%')
+            </if>
+        </where>
+    </select>
+
+    <select id="selectInterventionModeById" parameterType="Long" resultMap="InterventionModeResult">
+        <include refid="selectInterventionModeVo"/>
+        where id = #{id}
+    </select>
+
+    <insert id="insertInterventionMode" parameterType="InterventionMode" useGeneratedKeys="true" keyProperty="id">
+        insert into t_intervention_mode
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="strategyId != null">strategy_id,</if>
+            <if test="modeName != null and modeName != ''">mode_name,</if>
+            <if test="description != null">description,</if>
+            <if test="createdAt != null">created_at,</if>
+        </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="strategyId != null">#{strategyId},</if>
+            <if test="modeName != null and modeName != ''">#{modeName},</if>
+            <if test="description != null">#{description},</if>
+            <if test="createdAt != null">#{createdAt},</if>
+        </trim>
+    </insert>
+
+    <update id="updateInterventionMode" parameterType="InterventionMode">
+        update t_intervention_mode
+        <trim prefix="SET" suffixOverrides=",">
+            <if test="strategyId != null">strategy_id = #{strategyId},</if>
+            <if test="modeName != null and modeName != ''">mode_name = #{modeName},</if>
+            <if test="description != null">description = #{description},</if>
+            <if test="createdAt != null">created_at = #{createdAt},</if>
+        </trim>
+        where id = #{id}
+    </update>
+
+    <delete id="deleteInterventionModeById" parameterType="Long">
+        delete
+        from t_intervention_mode
+        where id = #{id}
+    </delete>
+
+    <delete id="deleteInterventionModeByIds" parameterType="String">
+        delete from t_intervention_mode where id in
+        <foreach item="id" collection="array" open="(" separator="," close=")">
+            #{id}
+        </foreach>
+    </delete>
+</mapper>

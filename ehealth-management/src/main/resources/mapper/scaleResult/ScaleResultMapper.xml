@@ -1,0 +1,79 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.ehealth.analysis.scaleResult.mapper.ScaleResultMapper">
+
+    <resultMap type="ScaleResult" id="ScaleResultResult">
+        <result property="id" column="id"/>
+        <result property="userId" column="user_id"/>
+        <result property="scaleId" column="scale_id"/>
+        <result property="sessionId" column="session_id"/>
+        <result property="totalScore" column="total_score"/>
+        <result property="createdAt" column="created_at"/>
+    </resultMap>
+
+    <sql id="selectScaleResultVo">
+        select id, user_id, scale_id, session_id, total_score, created_at
+        from t_scale_result
+    </sql>
+
+    <select id="selectScaleResultList" parameterType="ScaleResult" resultMap="ScaleResultResult">
+        <include refid="selectScaleResultVo"/>
+        <where>
+            <if test="id != null ">and id = #{id}</if>
+            <if test="userId != null ">and user_id = #{userId}</if>
+            <if test="scaleId != null ">and scale_id = #{scaleId}</if>
+            <if test="sessionId != null  and sessionId != ''">and session_id = #{sessionId}</if>
+            <if test="totalScore != null ">and total_score = #{totalScore}</if>
+        </where>
+    </select>
+
+    <select id="selectScaleResultById" parameterType="Long" resultMap="ScaleResultResult">
+        <include refid="selectScaleResultVo"/>
+        where id = #{id}
+    </select>
+
+    <insert id="insertScaleResult" parameterType="ScaleResult" useGeneratedKeys="true" keyProperty="id">
+        insert into t_scale_result
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="userId != null">user_id,</if>
+            <if test="scaleId != null">scale_id,</if>
+            <if test="sessionId != null and sessionId != ''">session_id,</if>
+            <if test="totalScore != null">total_score,</if>
+            <if test="createdAt != null">created_at,</if>
+        </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="userId != null">#{userId},</if>
+            <if test="scaleId != null">#{scaleId},</if>
+            <if test="sessionId != null and sessionId != ''">#{sessionId},</if>
+            <if test="totalScore != null">#{totalScore},</if>
+            <if test="createdAt != null">#{createdAt},</if>
+        </trim>
+    </insert>
+
+    <update id="updateScaleResult" parameterType="ScaleResult">
+        update t_scale_result
+        <trim prefix="SET" suffixOverrides=",">
+            <if test="userId != null">user_id = #{userId},</if>
+            <if test="scaleId != null">scale_id = #{scaleId},</if>
+            <if test="sessionId != null and sessionId != ''">session_id = #{sessionId},</if>
+            <if test="totalScore != null">total_score = #{totalScore},</if>
+            <if test="createdAt != null">created_at = #{createdAt},</if>
+        </trim>
+        where id = #{id}
+    </update>
+
+    <delete id="deleteScaleResultById" parameterType="Long">
+        delete
+        from t_scale_result
+        where id = #{id}
+    </delete>
+
+    <delete id="deleteScaleResultByIds" parameterType="String">
+        delete from t_scale_result where id in
+        <foreach item="id" collection="array" open="(" separator="," close=")">
+            #{id}
+        </foreach>
+    </delete>
+</mapper>

@@ -1,0 +1,331 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.ehealth.base.olderinfo.medicalHistory.mapper.SurveyMedicalHistoryMapper">
+
+    <resultMap type="SurveyMedicalHistory" id="SurveyMedicalHistoryResult">
+        <result property="id" column="id"/>
+        <result property="userId" column="user_id"/>
+        <result property="hasHypertension" column="has_hypertension"/>
+        <result property="hypertensionYears" column="hypertension_years"/>
+        <result property="hypertensionComplication" column="hypertension_complication"/>
+        <result property="hypertensionComplicationTypes" column="hypertension_complication_types"/>
+        <result property="hypertensionComplicationOther" column="hypertension_complication_other"/>
+        <result property="hasDiabetes" column="has_diabetes"/>
+        <result property="diabetesYears" column="diabetes_years"/>
+        <result property="diabetesComplication" column="diabetes_complication"/>
+        <result property="diabetesComplicationTypes" column="diabetes_complication_types"/>
+        <result property="diabetesComplicationOther" column="diabetes_complication_other"/>
+        <result property="hba1cDiabetes" column="hba1c_diabetes"/>
+        <result property="hba1cYears" column="hba1c_years"/>
+        <result property="hba1cComplication" column="hba1c_complication"/>
+        <result property="hba1cComplicationTypes" column="hba1c_complication_types"/>
+        <result property="hba1cComplicationOther" column="hba1c_complication_other"/>
+        <result property="hasHyperlipidemia" column="has_hyperlipidemia"/>
+        <result property="hyperlipidemiaYears" column="hyperlipidemia_years"/>
+        <result property="hyperlipidemiaComplication" column="hyperlipidemia_complication"/>
+        <result property="hyperlipidemiaComplicationTypes" column="hyperlipidemia_complication_types"/>
+        <result property="hyperlipidemiaComplicationOther" column="hyperlipidemia_complication_other"/>
+        <result property="hasHighlandDiseases" column="has_highland_diseases"/>
+        <result property="highlandDiseases" column="highland_diseases"/>
+        <result property="highlandDiseasesOther" column="highland_diseases_other"/>
+        <result property="highlandTreatmentStatus" column="highland_treatment_status"/>
+        <result property="longTermMedications" column="long_term_medications"/>
+        <result property="longTermMedicationsOther" column="long_term_medications_other"/>
+        <result property="analgesicType" column="analgesic_type"/>
+        <result property="centralAnalgesics" column="central_analgesics"/>
+        <result property="centralAnalgesicsOther" column="central_analgesics_other"/>
+        <result property="antipyreticAnalgesics" column="antipyretic_analgesics"/>
+        <result property="antipyreticAnalgesicsOther" column="antipyretic_analgesics_other"/>
+        <result property="chronicControlMeasures" column="chronic_control_measures"/>
+        <result property="createdAt" column="created_at"/>
+        <result property="updatedAt" column="updated_at"/>
+    </resultMap>
+
+    <sql id="selectSurveyMedicalHistoryVo">
+        select id,
+               user_id,
+               has_hypertension,
+               hypertension_years,
+               hypertension_complication,
+               hypertension_complication_types,
+               hypertension_complication_other,
+               has_diabetes,
+               diabetes_years,
+               diabetes_complication,
+               diabetes_complication_types,
+               diabetes_complication_other,
+               hba1c_diabetes,
+               hba1c_years,
+               hba1c_complication,
+               hba1c_complication_types,
+               hba1c_complication_other,
+               has_hyperlipidemia,
+               hyperlipidemia_years,
+               hyperlipidemia_complication,
+               hyperlipidemia_complication_types,
+               hyperlipidemia_complication_other,
+               has_highland_diseases,
+               highland_diseases,
+               highland_diseases_other,
+               highland_treatment_status,
+               long_term_medications,
+               long_term_medications_other,
+               analgesic_type,
+               central_analgesics,
+               central_analgesics_other,
+               antipyretic_analgesics,
+               antipyretic_analgesics_other,
+               chronic_control_measures,
+               created_at,
+               updated_at
+        from t_survey_medical_history
+    </sql>
+
+    <select id="selectSurveyMedicalHistoryList" parameterType="SurveyMedicalHistory"
+            resultMap="SurveyMedicalHistoryResult">
+        <include refid="selectSurveyMedicalHistoryVo"/>
+        <where>
+            <if test="userId != null ">and user_id = #{userId}</if>
+            <if test="hasHypertension != null  and hasHypertension != ''">and has_hypertension = #{hasHypertension}</if>
+            <if test="hypertensionYears != null  and hypertensionYears != ''">and hypertension_years =
+                #{hypertensionYears}
+            </if>
+            <if test="hypertensionComplication != null  and hypertensionComplication != ''">and
+                hypertension_complication = #{hypertensionComplication}
+            </if>
+            <if test="hypertensionComplicationTypes != null  and hypertensionComplicationTypes != ''">and
+                hypertension_complication_types = #{hypertensionComplicationTypes}
+            </if>
+            <if test="hypertensionComplicationOther != null  and hypertensionComplicationOther != ''">and
+                hypertension_complication_other = #{hypertensionComplicationOther}
+            </if>
+            <if test="hasDiabetes != null  and hasDiabetes != ''">and has_diabetes = #{hasDiabetes}</if>
+            <if test="diabetesYears != null  and diabetesYears != ''">and diabetes_years = #{diabetesYears}</if>
+            <if test="diabetesComplication != null  and diabetesComplication != ''">and diabetes_complication =
+                #{diabetesComplication}
+            </if>
+            <if test="diabetesComplicationTypes != null  and diabetesComplicationTypes != ''">and
+                diabetes_complication_types = #{diabetesComplicationTypes}
+            </if>
+            <if test="diabetesComplicationOther != null  and diabetesComplicationOther != ''">and
+                diabetes_complication_other = #{diabetesComplicationOther}
+            </if>
+            <if test="hba1cDiabetes != null  and hba1cDiabetes != ''">and hba1c_diabetes = #{hba1cDiabetes}</if>
+            <if test="hba1cYears != null  and hba1cYears != ''">and hba1c_years = #{hba1cYears}</if>
+            <if test="hba1cComplication != null  and hba1cComplication != ''">and hba1c_complication =
+                #{hba1cComplication}
+            </if>
+            <if test="hba1cComplicationTypes != null  and hba1cComplicationTypes != ''">and hba1c_complication_types =
+                #{hba1cComplicationTypes}
+            </if>
+            <if test="hba1cComplicationOther != null  and hba1cComplicationOther != ''">and hba1c_complication_other =
+                #{hba1cComplicationOther}
+            </if>
+            <if test="hasHyperlipidemia != null  and hasHyperlipidemia != ''">and has_hyperlipidemia =
+                #{hasHyperlipidemia}
+            </if>
+            <if test="hyperlipidemiaYears != null  and hyperlipidemiaYears != ''">and hyperlipidemia_years =
+                #{hyperlipidemiaYears}
+            </if>
+            <if test="hyperlipidemiaComplication != null  and hyperlipidemiaComplication != ''">and
+                hyperlipidemia_complication = #{hyperlipidemiaComplication}
+            </if>
+            <if test="hyperlipidemiaComplicationTypes != null  and hyperlipidemiaComplicationTypes != ''">and
+                hyperlipidemia_complication_types = #{hyperlipidemiaComplicationTypes}
+            </if>
+            <if test="hyperlipidemiaComplicationOther != null  and hyperlipidemiaComplicationOther != ''">and
+                hyperlipidemia_complication_other = #{hyperlipidemiaComplicationOther}
+            </if>
+            <if test="hasHighlandDiseases != null  and hasHighlandDiseases != ''">and has_highland_diseases =
+                #{hasHighlandDiseases}
+            </if>
+            <if test="highlandDiseases != null  and highlandDiseases != ''">and highland_diseases =
+                #{highlandDiseases}
+            </if>
+            <if test="highlandDiseasesOther != null  and highlandDiseasesOther != ''">and highland_diseases_other =
+                #{highlandDiseasesOther}
+            </if>
+            <if test="highlandTreatmentStatus != null  and highlandTreatmentStatus != ''">and highland_treatment_status
+                = #{highlandTreatmentStatus}
+            </if>
+            <if test="longTermMedications != null  and longTermMedications != ''">and long_term_medications =
+                #{longTermMedications}
+            </if>
+            <if test="longTermMedicationsOther != null  and longTermMedicationsOther != ''">and
+                long_term_medications_other = #{longTermMedicationsOther}
+            </if>
+            <if test="analgesicType != null  and analgesicType != ''">and analgesic_type = #{analgesicType}</if>
+            <if test="centralAnalgesics != null  and centralAnalgesics != ''">and central_analgesics =
+                #{centralAnalgesics}
+            </if>
+            <if test="centralAnalgesicsOther != null  and centralAnalgesicsOther != ''">and central_analgesics_other =
+                #{centralAnalgesicsOther}
+            </if>
+            <if test="antipyreticAnalgesics != null  and antipyreticAnalgesics != ''">and antipyretic_analgesics =
+                #{antipyreticAnalgesics}
+            </if>
+            <if test="antipyreticAnalgesicsOther != null  and antipyreticAnalgesicsOther != ''">and
+                antipyretic_analgesics_other = #{antipyreticAnalgesicsOther}
+            </if>
+            <if test="chronicControlMeasures != null  and chronicControlMeasures != ''">and chronic_control_measures =
+                #{chronicControlMeasures}
+            </if>
+        </where>
+    </select>
+
+    <select id="selectSurveyMedicalHistoryById" parameterType="Long" resultMap="SurveyMedicalHistoryResult">
+        <include refid="selectSurveyMedicalHistoryVo"/>
+        where id = #{id}
+    </select>
+
+    <insert id="insertSurveyMedicalHistory" parameterType="SurveyMedicalHistory" useGeneratedKeys="true"
+            keyProperty="id">
+        insert into t_survey_medical_history
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="userId != null">user_id,</if>
+            <if test="hasHypertension != null">has_hypertension,</if>
+            <if test="hypertensionYears != null">hypertension_years,</if>
+            <if test="hypertensionComplication != null">hypertension_complication,</if>
+            <if test="hypertensionComplicationTypes != null">hypertension_complication_types,</if>
+            <if test="hypertensionComplicationOther != null">hypertension_complication_other,</if>
+            <if test="hasDiabetes != null">has_diabetes,</if>
+            <if test="diabetesYears != null">diabetes_years,</if>
+            <if test="diabetesComplication != null">diabetes_complication,</if>
+            <if test="diabetesComplicationTypes != null">diabetes_complication_types,</if>
+            <if test="diabetesComplicationOther != null">diabetes_complication_other,</if>
+            <if test="hba1cDiabetes != null">hba1c_diabetes,</if>
+            <if test="hba1cYears != null">hba1c_years,</if>
+            <if test="hba1cComplication != null">hba1c_complication,</if>
+            <if test="hba1cComplicationTypes != null">hba1c_complication_types,</if>
+            <if test="hba1cComplicationOther != null">hba1c_complication_other,</if>
+            <if test="hasHyperlipidemia != null">has_hyperlipidemia,</if>
+            <if test="hyperlipidemiaYears != null">hyperlipidemia_years,</if>
+            <if test="hyperlipidemiaComplication != null">hyperlipidemia_complication,</if>
+            <if test="hyperlipidemiaComplicationTypes != null">hyperlipidemia_complication_types,</if>
+            <if test="hyperlipidemiaComplicationOther != null">hyperlipidemia_complication_other,</if>
+            <if test="hasHighlandDiseases != null and hasHighlandDiseases != ''">has_highland_diseases,</if>
+            <if test="highlandDiseases != null">highland_diseases,</if>
+            <if test="highlandDiseasesOther != null">highland_diseases_other,</if>
+            <if test="highlandTreatmentStatus != null">highland_treatment_status,</if>
+            <if test="longTermMedications != null">long_term_medications,</if>
+            <if test="longTermMedicationsOther != null">long_term_medications_other,</if>
+            <if test="analgesicType != null">analgesic_type,</if>
+            <if test="centralAnalgesics != null">central_analgesics,</if>
+            <if test="centralAnalgesicsOther != null">central_analgesics_other,</if>
+            <if test="antipyreticAnalgesics != null">antipyretic_analgesics,</if>
+            <if test="antipyreticAnalgesicsOther != null">antipyretic_analgesics_other,</if>
+            <if test="chronicControlMeasures != null">chronic_control_measures,</if>
+            <if test="createdAt != null">created_at,</if>
+            <if test="updatedAt != null">updated_at,</if>
+        </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="userId != null">#{userId},</if>
+            <if test="hasHypertension != null">#{hasHypertension},</if>
+            <if test="hypertensionYears != null">#{hypertensionYears},</if>
+            <if test="hypertensionComplication != null">#{hypertensionComplication},</if>
+            <if test="hypertensionComplicationTypes != null">#{hypertensionComplicationTypes},</if>
+            <if test="hypertensionComplicationOther != null">#{hypertensionComplicationOther},</if>
+            <if test="hasDiabetes != null">#{hasDiabetes},</if>
+            <if test="diabetesYears != null">#{diabetesYears},</if>
+            <if test="diabetesComplication != null">#{diabetesComplication},</if>
+            <if test="diabetesComplicationTypes != null">#{diabetesComplicationTypes},</if>
+            <if test="diabetesComplicationOther != null">#{diabetesComplicationOther},</if>
+            <if test="hba1cDiabetes != null">#{hba1cDiabetes},</if>
+            <if test="hba1cYears != null">#{hba1cYears},</if>
+            <if test="hba1cComplication != null">#{hba1cComplication},</if>
+            <if test="hba1cComplicationTypes != null">#{hba1cComplicationTypes},</if>
+            <if test="hba1cComplicationOther != null">#{hba1cComplicationOther},</if>
+            <if test="hasHyperlipidemia != null">#{hasHyperlipidemia},</if>
+            <if test="hyperlipidemiaYears != null">#{hyperlipidemiaYears},</if>
+            <if test="hyperlipidemiaComplication != null">#{hyperlipidemiaComplication},</if>
+            <if test="hyperlipidemiaComplicationTypes != null">#{hyperlipidemiaComplicationTypes},</if>
+            <if test="hyperlipidemiaComplicationOther != null">#{hyperlipidemiaComplicationOther},</if>
+            <if test="hasHighlandDiseases != null and hasHighlandDiseases != ''">#{hasHighlandDiseases},</if>
+            <if test="highlandDiseases != null">#{highlandDiseases},</if>
+            <if test="highlandDiseasesOther != null">#{highlandDiseasesOther},</if>
+            <if test="highlandTreatmentStatus != null">#{highlandTreatmentStatus},</if>
+            <if test="longTermMedications != null">#{longTermMedications},</if>
+            <if test="longTermMedicationsOther != null">#{longTermMedicationsOther},</if>
+            <if test="analgesicType != null">#{analgesicType},</if>
+            <if test="centralAnalgesics != null">#{centralAnalgesics},</if>
+            <if test="centralAnalgesicsOther != null">#{centralAnalgesicsOther},</if>
+            <if test="antipyreticAnalgesics != null">#{antipyreticAnalgesics},</if>
+            <if test="antipyreticAnalgesicsOther != null">#{antipyreticAnalgesicsOther},</if>
+            <if test="chronicControlMeasures != null">#{chronicControlMeasures},</if>
+            <if test="createdAt != null">#{createdAt},</if>
+            <if test="updatedAt != null">#{updatedAt},</if>
+        </trim>
+    </insert>
+
+    <update id="updateSurveyMedicalHistory" parameterType="SurveyMedicalHistory">
+        update t_survey_medical_history
+        <trim prefix="SET" suffixOverrides=",">
+            <if test="userId != null">user_id = #{userId},</if>
+            <if test="hasHypertension != null">has_hypertension = #{hasHypertension},</if>
+            <if test="hypertensionYears != null">hypertension_years = #{hypertensionYears},</if>
+            <if test="hypertensionComplication != null">hypertension_complication = #{hypertensionComplication},</if>
+            <if test="hypertensionComplicationTypes != null">hypertension_complication_types =
+                #{hypertensionComplicationTypes},
+            </if>
+            <if test="hypertensionComplicationOther != null">hypertension_complication_other =
+                #{hypertensionComplicationOther},
+            </if>
+            <if test="hasDiabetes != null">has_diabetes = #{hasDiabetes},</if>
+            <if test="diabetesYears != null">diabetes_years = #{diabetesYears},</if>
+            <if test="diabetesComplication != null">diabetes_complication = #{diabetesComplication},</if>
+            <if test="diabetesComplicationTypes != null">diabetes_complication_types = #{diabetesComplicationTypes},
+            </if>
+            <if test="diabetesComplicationOther != null">diabetes_complication_other = #{diabetesComplicationOther},
+            </if>
+            <if test="hba1cDiabetes != null">hba1c_diabetes = #{hba1cDiabetes},</if>
+            <if test="hba1cYears != null">hba1c_years = #{hba1cYears},</if>
+            <if test="hba1cComplication != null">hba1c_complication = #{hba1cComplication},</if>
+            <if test="hba1cComplicationTypes != null">hba1c_complication_types = #{hba1cComplicationTypes},</if>
+            <if test="hba1cComplicationOther != null">hba1c_complication_other = #{hba1cComplicationOther},</if>
+            <if test="hasHyperlipidemia != null">has_hyperlipidemia = #{hasHyperlipidemia},</if>
+            <if test="hyperlipidemiaYears != null">hyperlipidemia_years = #{hyperlipidemiaYears},</if>
+            <if test="hyperlipidemiaComplication != null">hyperlipidemia_complication = #{hyperlipidemiaComplication},
+            </if>
+            <if test="hyperlipidemiaComplicationTypes != null">hyperlipidemia_complication_types =
+                #{hyperlipidemiaComplicationTypes},
+            </if>
+            <if test="hyperlipidemiaComplicationOther != null">hyperlipidemia_complication_other =
+                #{hyperlipidemiaComplicationOther},
+            </if>
+            <if test="hasHighlandDiseases != null and hasHighlandDiseases != ''">has_highland_diseases =
+                #{hasHighlandDiseases},
+            </if>
+            <if test="highlandDiseases != null">highland_diseases = #{highlandDiseases},</if>
+            <if test="highlandDiseasesOther != null">highland_diseases_other = #{highlandDiseasesOther},</if>
+            <if test="highlandTreatmentStatus != null">highland_treatment_status = #{highlandTreatmentStatus},</if>
+            <if test="longTermMedications != null">long_term_medications = #{longTermMedications},</if>
+            <if test="longTermMedicationsOther != null">long_term_medications_other = #{longTermMedicationsOther},</if>
+            <if test="analgesicType != null">analgesic_type = #{analgesicType},</if>
+            <if test="centralAnalgesics != null">central_analgesics = #{centralAnalgesics},</if>
+            <if test="centralAnalgesicsOther != null">central_analgesics_other = #{centralAnalgesicsOther},</if>
+            <if test="antipyreticAnalgesics != null">antipyretic_analgesics = #{antipyreticAnalgesics},</if>
+            <if test="antipyreticAnalgesicsOther != null">antipyretic_analgesics_other =
+                #{antipyreticAnalgesicsOther},
+            </if>
+            <if test="chronicControlMeasures != null">chronic_control_measures = #{chronicControlMeasures},</if>
+            <if test="createdAt != null">created_at = #{createdAt},</if>
+            <if test="updatedAt != null">updated_at = #{updatedAt},</if>
+        </trim>
+        where id = #{id}
+    </update>
+
+    <delete id="deleteSurveyMedicalHistoryById" parameterType="Long">
+        delete
+        from t_survey_medical_history
+        where id = #{id}
+    </delete>
+
+    <delete id="deleteSurveyMedicalHistoryByIds" parameterType="String">
+        delete from t_survey_medical_history where id in
+        <foreach item="id" collection="array" open="(" separator="," close=")">
+            #{id}
+        </foreach>
+    </delete>
+</mapper>

@@ -1,0 +1,91 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.ehealth.base.olderinfo.healthRelated.mapper.SurveyHealthRelatedMapper">
+
+    <resultMap type="SurveyHealthRelated" id="SurveyHealthRelatedResult">
+        <result property="id" column="id"/>
+        <result property="userId" column="user_id"/>
+        <result property="pensionInsurance" column="pension_insurance"/>
+        <result property="medicalInsurance" column="medical_insurance"/>
+        <result property="residenceType" column="residence_type"/>
+        <result property="longTermResidence" column="long_term_residence"/>
+        <result property="createdAt" column="created_at"/>
+        <result property="updatedAt" column="updated_at"/>
+    </resultMap>
+
+    <sql id="selectSurveyHealthRelatedVo">
+        select id,
+               user_id,
+               pension_insurance,
+               medical_insurance,
+               residence_type,
+               long_term_residence,
+               created_at,
+               updated_at
+        from t_survey_health_related
+    </sql>
+
+    <select id="selectSurveyHealthRelatedList" parameterType="SurveyHealthRelated"
+            resultMap="SurveyHealthRelatedResult">
+        <include refid="selectSurveyHealthRelatedVo"/>
+        <where>
+            <if test="userId != null ">and user_id = #{userId}</if>
+        </where>
+    </select>
+
+    <select id="selectSurveyHealthRelatedById" parameterType="Long" resultMap="SurveyHealthRelatedResult">
+        <include refid="selectSurveyHealthRelatedVo"/>
+        where id = #{id}
+    </select>
+
+    <insert id="insertSurveyHealthRelated" parameterType="SurveyHealthRelated" useGeneratedKeys="true" keyProperty="id">
+        insert into t_survey_health_related
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="userId != null">user_id,</if>
+            <if test="pensionInsurance != null">pension_insurance,</if>
+            <if test="medicalInsurance != null">medical_insurance,</if>
+            <if test="residenceType != null">residence_type,</if>
+            <if test="longTermResidence != null">long_term_residence,</if>
+            <if test="createdAt != null">created_at,</if>
+            <if test="updatedAt != null">updated_at,</if>
+        </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="userId != null">#{userId},</if>
+            <if test="pensionInsurance != null">#{pensionInsurance},</if>
+            <if test="medicalInsurance != null">#{medicalInsurance},</if>
+            <if test="residenceType != null">#{residenceType},</if>
+            <if test="longTermResidence != null">#{longTermResidence},</if>
+            <if test="createdAt != null">#{createdAt},</if>
+            <if test="updatedAt != null">#{updatedAt},</if>
+        </trim>
+    </insert>
+
+    <update id="updateSurveyHealthRelated" parameterType="SurveyHealthRelated">
+        update t_survey_health_related
+        <trim prefix="SET" suffixOverrides=",">
+            <if test="userId != null">user_id = #{userId},</if>
+            <if test="pensionInsurance != null">pension_insurance = #{pensionInsurance},</if>
+            <if test="medicalInsurance != null">medical_insurance = #{medicalInsurance},</if>
+            <if test="residenceType != null">residence_type = #{residenceType},</if>
+            <if test="longTermResidence != null">long_term_residence = #{longTermResidence},</if>
+            <if test="createdAt != null">created_at = #{createdAt},</if>
+            <if test="updatedAt != null">updated_at = #{updatedAt},</if>
+        </trim>
+        where id = #{id}
+    </update>
+
+    <delete id="deleteSurveyHealthRelatedById" parameterType="Long">
+        delete
+        from t_survey_health_related
+        where id = #{id}
+    </delete>
+
+    <delete id="deleteSurveyHealthRelatedByIds" parameterType="String">
+        delete from t_survey_health_related where id in
+        <foreach item="id" collection="array" open="(" separator="," close=")">
+            #{id}
+        </foreach>
+    </delete>
+</mapper>

@@ -1,0 +1,79 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.ehealth.intervention.plan.strategy.mapper.InterventionStrategyMapper">
+
+    <resultMap type="InterventionStrategy" id="InterventionStrategyResult">
+        <result property="id" column="id"/>
+        <result property="name" column="name"/>
+        <result property="description" column="description"/>
+        <result property="minScore" column="min_score"/>
+        <result property="maxScore" column="max_score"/>
+        <result property="createdAt" column="created_at"/>
+    </resultMap>
+
+    <sql id="selectInterventionStrategyVo">
+        select id, name, description, min_score, max_score, created_at
+        from t_intervention_strategy
+    </sql>
+
+    <select id="selectInterventionStrategyList" parameterType="InterventionStrategy"
+            resultMap="InterventionStrategyResult">
+        <include refid="selectInterventionStrategyVo"/>
+        <where>
+            <if test="id != null ">and id = #{id}</if>
+            <if test="name != null  and name != ''">and name like concat('%', #{name}, '%')</if>
+            <if test="description != null  and description != ''">and description = #{description}</if>
+        </where>
+    </select>
+
+    <select id="selectInterventionStrategyById" parameterType="Long" resultMap="InterventionStrategyResult">
+        <include refid="selectInterventionStrategyVo"/>
+        where id = #{id}
+    </select>
+
+    <insert id="insertInterventionStrategy" parameterType="InterventionStrategy" useGeneratedKeys="true"
+            keyProperty="id">
+        insert into t_intervention_strategy
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="name != null and name != ''">name,</if>
+            <if test="description != null">description,</if>
+            <if test="minScore != null">min_score,</if>
+            <if test="maxScore != null">max_score,</if>
+            <if test="createdAt != null">created_at,</if>
+        </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="name != null and name != ''">#{name},</if>
+            <if test="description != null">#{description},</if>
+            <if test="minScore != null">#{minScore},</if>
+            <if test="maxScore != null">#{maxScore},</if>
+            <if test="createdAt != null">#{createdAt},</if>
+        </trim>
+    </insert>
+
+    <update id="updateInterventionStrategy" parameterType="InterventionStrategy">
+        update t_intervention_strategy
+        <trim prefix="SET" suffixOverrides=",">
+            <if test="name != null and name != ''">name = #{name},</if>
+            <if test="description != null">description = #{description},</if>
+            <if test="minScore != null">min_score = #{minScore},</if>
+            <if test="maxScore != null">max_score = #{maxScore},</if>
+            <if test="createdAt != null">created_at = #{createdAt},</if>
+        </trim>
+        where id = #{id}
+    </update>
+
+    <delete id="deleteInterventionStrategyById" parameterType="Long">
+        delete
+        from t_intervention_strategy
+        where id = #{id}
+    </delete>
+
+    <delete id="deleteInterventionStrategyByIds" parameterType="String">
+        delete from t_intervention_strategy where id in
+        <foreach item="id" collection="array" open="(" separator="," close=")">
+            #{id}
+        </foreach>
+    </delete>
+</mapper>

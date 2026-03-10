@@ -1,0 +1,79 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.ehealth.base.elevation.mapper.ElevationMapper">
+
+    <resultMap type="Elevation" id="ElevationResult">
+        <result property="id" column="id"/>
+        <result property="province" column="province"/>
+        <result property="city" column="city"/>
+        <result property="cityElevation" column="city_elevation"/>
+        <result property="district" column="district"/>
+        <result property="districtElevation" column="district_elevation"/>
+    </resultMap>
+
+    <sql id="selectElevationVo">
+        select id, province, city, city_elevation, district, district_elevation
+        from t_elevation
+    </sql>
+
+    <select id="selectElevationList" parameterType="Elevation" resultMap="ElevationResult">
+        <include refid="selectElevationVo"/>
+        <where>
+            <if test="province != null  and province != ''">and province = #{province}</if>
+            <if test="city != null  and city != ''">and city = #{city}</if>
+            <if test="cityElevation != null ">and city_elevation = #{cityElevation}</if>
+            <if test="district != null  and district != ''">and district = #{district}</if>
+            <if test="districtElevation != null ">and district_elevation = #{districtElevation}</if>
+        </where>
+    </select>
+
+    <select id="selectElevationById" parameterType="Long" resultMap="ElevationResult">
+        <include refid="selectElevationVo"/>
+        where id = #{id}
+    </select>
+
+    <insert id="insertElevation" parameterType="Elevation" useGeneratedKeys="true" keyProperty="id">
+        insert into t_elevation
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="province != null and province != ''">province,</if>
+            <if test="city != null and city != ''">city,</if>
+            <if test="cityElevation != null">city_elevation,</if>
+            <if test="district != null and district != ''">district,</if>
+            <if test="districtElevation != null">district_elevation,</if>
+        </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="province != null and province != ''">#{province},</if>
+            <if test="city != null and city != ''">#{city},</if>
+            <if test="cityElevation != null">#{cityElevation},</if>
+            <if test="district != null and district != ''">#{district},</if>
+            <if test="districtElevation != null">#{districtElevation},</if>
+        </trim>
+    </insert>
+
+    <update id="updateElevation" parameterType="Elevation">
+        update t_elevation
+        <trim prefix="SET" suffixOverrides=",">
+            <if test="province != null and province != ''">province = #{province},</if>
+            <if test="city != null and city != ''">city = #{city},</if>
+            <if test="cityElevation != null">city_elevation = #{cityElevation},</if>
+            <if test="district != null and district != ''">district = #{district},</if>
+            <if test="districtElevation != null">district_elevation = #{districtElevation},</if>
+        </trim>
+        where id = #{id}
+    </update>
+
+    <delete id="deleteElevationById" parameterType="Long">
+        delete
+        from t_elevation
+        where id = #{id}
+    </delete>
+
+    <delete id="deleteElevationByIds" parameterType="String">
+        delete from t_elevation where id in
+        <foreach item="id" collection="array" open="(" separator="," close=")">
+            #{id}
+        </foreach>
+    </delete>
+</mapper>

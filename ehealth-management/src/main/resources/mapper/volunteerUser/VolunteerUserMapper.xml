@@ -1,0 +1,68 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.ehealth.collect.volunteerUser.mapper.VolunteerUserMapper">
+
+    <resultMap type="VolunteerUser" id="VolunteerUserResult">
+        <result property="id" column="id"/>
+        <result property="volunteerId" column="volunteer_id"/>
+        <result property="surveyUserId" column="survey_user_id"/>
+        <result property="createdAt" column="created_at"/>
+    </resultMap>
+
+    <sql id="selectVolunteerUserVo">
+        select id, volunteer_id, survey_user_id, created_at
+        from t_volunteer_user
+    </sql>
+
+    <select id="selectVolunteerUserList" parameterType="VolunteerUser" resultMap="VolunteerUserResult">
+        <include refid="selectVolunteerUserVo"/>
+        <where>
+            <if test="volunteerId != null ">and volunteer_id = #{volunteerId}</if>
+            <if test="surveyUserId != null ">and survey_user_id = #{surveyUserId}</if>
+        </where>
+    </select>
+
+    <select id="selectVolunteerUserById" parameterType="Long" resultMap="VolunteerUserResult">
+        <include refid="selectVolunteerUserVo"/>
+        where id = #{id}
+    </select>
+
+    <insert id="insertVolunteerUser" parameterType="VolunteerUser" useGeneratedKeys="true" keyProperty="id">
+        insert into t_volunteer_user
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="volunteerId != null">volunteer_id,</if>
+            <if test="surveyUserId != null">survey_user_id,</if>
+            <if test="createdAt != null">created_at,</if>
+        </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="volunteerId != null">#{volunteerId},</if>
+            <if test="surveyUserId != null">#{surveyUserId},</if>
+            <if test="createdAt != null">#{createdAt},</if>
+        </trim>
+    </insert>
+
+    <update id="updateVolunteerUser" parameterType="VolunteerUser">
+        update t_volunteer_user
+        <trim prefix="SET" suffixOverrides=",">
+            <if test="volunteerId != null">volunteer_id = #{volunteerId},</if>
+            <if test="surveyUserId != null">survey_user_id = #{surveyUserId},</if>
+            <if test="createdAt != null">created_at = #{createdAt},</if>
+        </trim>
+        where id = #{id}
+    </update>
+
+    <delete id="deleteVolunteerUserById" parameterType="Long">
+        delete
+        from t_volunteer_user
+        where id = #{id}
+    </delete>
+
+    <delete id="deleteVolunteerUserByIds" parameterType="String">
+        delete from t_volunteer_user where id in
+        <foreach item="id" collection="array" open="(" separator="," close=")">
+            #{id}
+        </foreach>
+    </delete>
+</mapper>

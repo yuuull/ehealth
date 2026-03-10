@@ -1,0 +1,170 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.ehealth.base.olderinfo.lifestyle.mapper.SurveyLifestyleMapper">
+
+    <resultMap type="SurveyLifestyle" id="SurveyLifestyleResult">
+        <result property="id" column="id"/>
+        <result property="userId" column="user_id"/>
+        <result property="smokingStatus" column="smoking_status"/>
+        <result property="smokingStartAge" column="smoking_start_age"/>
+        <result property="dailyCigarettes" column="daily_cigarettes"/>
+        <result property="smokingDuration" column="smoking_duration"/>
+        <result property="quitSmokingAttempt" column="quit_smoking_attempt"/>
+        <result property="passiveSmokingDuration" column="passive_smoking_duration"/>
+        <result property="drinkingFrequency" column="drinking_frequency"/>
+        <result property="occasionalDrinkingAmount" column="occasional_drinking_amount"/>
+        <result property="dailyDrinkingAmount" column="daily_drinking_amount"/>
+        <result property="drinkingHistoryYears" column="drinking_history_years"/>
+        <result property="sleepDuration" column="sleep_duration"/>
+        <result property="sleepSatisfaction" column="sleep_satisfaction"/>
+        <result property="sleepIssues" column="sleep_issues"/>
+        <result property="sleepIssuesOther" column="sleep_issues_other"/>
+        <result property="exerciseTypes" column="exercise_types"/>
+        <result property="exerciseTypesOther" column="exercise_types_other"/>
+        <result property="exerciseFrequency" column="exercise_frequency"/>
+        <result property="sedentaryDuration" column="sedentary_duration"/>
+        <result property="sedentaryActivities" column="sedentary_activities"/>
+        <result property="sedentaryActivitiesOther" column="sedentary_activities_other"/>
+        <result property="createdAt" column="created_at"/>
+        <result property="updatedAt" column="updated_at"/>
+    </resultMap>
+
+    <sql id="selectSurveyLifestyleVo">
+        select id,
+               user_id,
+               smoking_status,
+               smoking_start_age,
+               daily_cigarettes,
+               smoking_duration,
+               quit_smoking_attempt,
+               passive_smoking_duration,
+               drinking_frequency,
+               occasional_drinking_amount,
+               daily_drinking_amount,
+               drinking_history_years,
+               sleep_duration,
+               sleep_satisfaction,
+               sleep_issues,
+               sleep_issues_other,
+               exercise_types,
+               exercise_types_other,
+               exercise_frequency,
+               sedentary_duration,
+               sedentary_activities,
+               sedentary_activities_other,
+               created_at,
+               updated_at
+        from t_survey_lifestyle
+    </sql>
+
+    <select id="selectSurveyLifestyleList" parameterType="SurveyLifestyle" resultMap="SurveyLifestyleResult">
+        <include refid="selectSurveyLifestyleVo"/>
+        <where>
+            <if test="userId != null ">and user_id = #{userId}</if>
+        </where>
+    </select>
+
+    <select id="selectSurveyLifestyleById" parameterType="Long" resultMap="SurveyLifestyleResult">
+        <include refid="selectSurveyLifestyleVo"/>
+        where id = #{id}
+    </select>
+
+    <insert id="insertSurveyLifestyle" parameterType="SurveyLifestyle" useGeneratedKeys="true" keyProperty="id">
+        insert into t_survey_lifestyle
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="userId != null">user_id,</if>
+            <if test="smokingStatus != null">smoking_status,</if>
+            <if test="smokingStartAge != null">smoking_start_age,</if>
+            <if test="dailyCigarettes != null">daily_cigarettes,</if>
+            <if test="smokingDuration != null">smoking_duration,</if>
+            <if test="quitSmokingAttempt != null">quit_smoking_attempt,</if>
+            <if test="passiveSmokingDuration != null">passive_smoking_duration,</if>
+            <if test="drinkingFrequency != null">drinking_frequency,</if>
+            <if test="occasionalDrinkingAmount != null">occasional_drinking_amount,</if>
+            <if test="dailyDrinkingAmount != null">daily_drinking_amount,</if>
+            <if test="drinkingHistoryYears != null">drinking_history_years,</if>
+            <if test="sleepDuration != null">sleep_duration,</if>
+            <if test="sleepSatisfaction != null">sleep_satisfaction,</if>
+            <if test="sleepIssues != null">sleep_issues,</if>
+            <if test="sleepIssuesOther != null">sleep_issues_other,</if>
+            <if test="exerciseTypes != null">exercise_types,</if>
+            <if test="exerciseTypesOther != null">exercise_types_other,</if>
+            <if test="exerciseFrequency != null">exercise_frequency,</if>
+            <if test="sedentaryDuration != null">sedentary_duration,</if>
+            <if test="sedentaryActivities != null">sedentary_activities,</if>
+            <if test="sedentaryActivitiesOther != null">sedentary_activities_other,</if>
+            <if test="createdAt != null">created_at,</if>
+            <if test="updatedAt != null">updated_at,</if>
+        </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="userId != null">#{userId},</if>
+            <if test="smokingStatus != null">#{smokingStatus},</if>
+            <if test="smokingStartAge != null">#{smokingStartAge},</if>
+            <if test="dailyCigarettes != null">#{dailyCigarettes},</if>
+            <if test="smokingDuration != null">#{smokingDuration},</if>
+            <if test="quitSmokingAttempt != null">#{quitSmokingAttempt},</if>
+            <if test="passiveSmokingDuration != null">#{passiveSmokingDuration},</if>
+            <if test="drinkingFrequency != null">#{drinkingFrequency},</if>
+            <if test="occasionalDrinkingAmount != null">#{occasionalDrinkingAmount},</if>
+            <if test="dailyDrinkingAmount != null">#{dailyDrinkingAmount},</if>
+            <if test="drinkingHistoryYears != null">#{drinkingHistoryYears},</if>
+            <if test="sleepDuration != null">#{sleepDuration},</if>
+            <if test="sleepSatisfaction != null">#{sleepSatisfaction},</if>
+            <if test="sleepIssues != null">#{sleepIssues},</if>
+            <if test="sleepIssuesOther != null">#{sleepIssuesOther},</if>
+            <if test="exerciseTypes != null">#{exerciseTypes},</if>
+            <if test="exerciseTypesOther != null">#{exerciseTypesOther},</if>
+            <if test="exerciseFrequency != null">#{exerciseFrequency},</if>
+            <if test="sedentaryDuration != null">#{sedentaryDuration},</if>
+            <if test="sedentaryActivities != null">#{sedentaryActivities},</if>
+            <if test="sedentaryActivitiesOther != null">#{sedentaryActivitiesOther},</if>
+            <if test="createdAt != null">#{createdAt},</if>
+            <if test="updatedAt != null">#{updatedAt},</if>
+        </trim>
+    </insert>
+
+    <update id="updateSurveyLifestyle" parameterType="SurveyLifestyle">
+        update t_survey_lifestyle
+        <trim prefix="SET" suffixOverrides=",">
+            <if test="userId != null">user_id = #{userId},</if>
+            <if test="smokingStatus != null">smoking_status = #{smokingStatus},</if>
+            <if test="smokingStartAge != null">smoking_start_age = #{smokingStartAge},</if>
+            <if test="dailyCigarettes != null">daily_cigarettes = #{dailyCigarettes},</if>
+            <if test="smokingDuration != null">smoking_duration = #{smokingDuration},</if>
+            <if test="quitSmokingAttempt != null">quit_smoking_attempt = #{quitSmokingAttempt},</if>
+            <if test="passiveSmokingDuration != null">passive_smoking_duration = #{passiveSmokingDuration},</if>
+            <if test="drinkingFrequency != null">drinking_frequency = #{drinkingFrequency},</if>
+            <if test="occasionalDrinkingAmount != null">occasional_drinking_amount = #{occasionalDrinkingAmount},</if>
+            <if test="dailyDrinkingAmount != null">daily_drinking_amount = #{dailyDrinkingAmount},</if>
+            <if test="drinkingHistoryYears != null">drinking_history_years = #{drinkingHistoryYears},</if>
+            <if test="sleepDuration != null">sleep_duration = #{sleepDuration},</if>
+            <if test="sleepSatisfaction != null">sleep_satisfaction = #{sleepSatisfaction},</if>
+            <if test="sleepIssues != null">sleep_issues = #{sleepIssues},</if>
+            <if test="sleepIssuesOther != null">sleep_issues_other = #{sleepIssuesOther},</if>
+            <if test="exerciseTypes != null">exercise_types = #{exerciseTypes},</if>
+            <if test="exerciseTypesOther != null">exercise_types_other = #{exerciseTypesOther},</if>
+            <if test="exerciseFrequency != null">exercise_frequency = #{exerciseFrequency},</if>
+            <if test="sedentaryDuration != null">sedentary_duration = #{sedentaryDuration},</if>
+            <if test="sedentaryActivities != null">sedentary_activities = #{sedentaryActivities},</if>
+            <if test="sedentaryActivitiesOther != null">sedentary_activities_other = #{sedentaryActivitiesOther},</if>
+            <if test="createdAt != null">created_at = #{createdAt},</if>
+            <if test="updatedAt != null">updated_at = #{updatedAt},</if>
+        </trim>
+        where id = #{id}
+    </update>
+
+    <delete id="deleteSurveyLifestyleById" parameterType="Long">
+        delete
+        from t_survey_lifestyle
+        where id = #{id}
+    </delete>
+
+    <delete id="deleteSurveyLifestyleByIds" parameterType="String">
+        delete from t_survey_lifestyle where id in
+        <foreach item="id" collection="array" open="(" separator="," close=")">
+            #{id}
+        </foreach>
+    </delete>
+</mapper>

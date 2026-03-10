@@ -1,0 +1,77 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.ehealth.scaleManagement.question.mapper.QuestionMapper">
+
+    <resultMap type="Question" id="QuestionResult">
+        <result property="id" column="id"/>
+        <result property="sectionId" column="section_id"/>
+        <result property="qType" column="q_type"/>
+        <result property="qText" column="q_text"/>
+        <result property="sortOrder" column="sort_order"/>
+        <result property="createdAt" column="created_at"/>
+    </resultMap>
+
+    <sql id="selectQuestionVo">
+        select id, section_id, q_type, q_text, sort_order, created_at
+        from t_question
+    </sql>
+
+    <select id="selectQuestionList" parameterType="Question" resultMap="QuestionResult">
+        <include refid="selectQuestionVo"/>
+        <where>
+            <if test="id != null ">and id = #{id}</if>
+            <if test="sectionId != null ">and section_id = #{sectionId}</if>
+            <if test="qType != null  and qType != ''">and q_type = #{qType}</if>
+        </where>
+    </select>
+
+    <select id="selectQuestionById" parameterType="Long" resultMap="QuestionResult">
+        <include refid="selectQuestionVo"/>
+        where id = #{id}
+    </select>
+
+    <insert id="insertQuestion" parameterType="Question" useGeneratedKeys="true" keyProperty="id">
+        insert into t_question
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="sectionId != null">section_id,</if>
+            <if test="qType != null and qType != ''">q_type,</if>
+            <if test="qText != null and qText != ''">q_text,</if>
+            <if test="sortOrder != null">sort_order,</if>
+            <if test="createdAt != null">created_at,</if>
+        </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="sectionId != null">#{sectionId},</if>
+            <if test="qType != null and qType != ''">#{qType},</if>
+            <if test="qText != null and qText != ''">#{qText},</if>
+            <if test="sortOrder != null">#{sortOrder},</if>
+            <if test="createdAt != null">#{createdAt},</if>
+        </trim>
+    </insert>
+
+    <update id="updateQuestion" parameterType="Question">
+        update t_question
+        <trim prefix="SET" suffixOverrides=",">
+            <if test="sectionId != null">section_id = #{sectionId},</if>
+            <if test="qType != null and qType != ''">q_type = #{qType},</if>
+            <if test="qText != null and qText != ''">q_text = #{qText},</if>
+            <if test="sortOrder != null">sort_order = #{sortOrder},</if>
+            <if test="createdAt != null">created_at = #{createdAt},</if>
+        </trim>
+        where id = #{id}
+    </update>
+
+    <delete id="deleteQuestionById" parameterType="Long">
+        delete
+        from t_question
+        where id = #{id}
+    </delete>
+
+    <delete id="deleteQuestionByIds" parameterType="String">
+        delete from t_question where id in
+        <foreach item="id" collection="array" open="(" separator="," close=")">
+            #{id}
+        </foreach>
+    </delete>
+</mapper>
